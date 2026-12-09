@@ -123,6 +123,10 @@ function WorkDetail({
   onClose: () => void
 }) {
   const [bannerError, setBannerError] = useState(false)
+  const closeBtnRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    closeBtnRef.current?.focus()
+  }, [])
   const doc = getWorkDoc(item.slug)
   const title = (doc && doc.title) || item.name
   const banner = doc && doc.banner
@@ -144,12 +148,15 @@ function WorkDetail({
       />
       <motion.div
         className="wk-detail"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="wk-detail-title"
         initial={{ opacity: 0, scale: 0.985, y: 8 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.99, y: 6 }}
         transition={{ duration: 0.42, ease: EASE }}
       >
-        <button className="wk-detail-close" onClick={onClose} aria-label={data.closeLabel}>
+        <button ref={closeBtnRef} className="wk-detail-close" onClick={onClose} aria-label={data.closeLabel}>
           ✕
         </button>
 
@@ -165,7 +172,7 @@ function WorkDetail({
 
         <article className="wk-detail-article">
           <header className="wk-detail-head">
-            <h3 className="wk-detail-title">{title}</h3>
+            <h3 id="wk-detail-title" className="wk-detail-title">{title}</h3>
             {sub && <div className="wk-detail-sub">{sub}</div>}
             {tags && tags.length > 0 && (
               <div className="wk-detail-tags">
@@ -263,7 +270,7 @@ export default function Works({ lang, innerRef }: { lang: 'en' | 'zh'; innerRef:
   }, [active])
 
   return (
-    <section className="works" lang={lang} ref={innerRef}>
+    <section id="projects" className="works" lang={lang} ref={innerRef}>
       <div
         className="wk-gallery"
         ref={galleryRef}
